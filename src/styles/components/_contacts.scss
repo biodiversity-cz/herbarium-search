@@ -1,0 +1,162 @@
+// ─── Contacts page ──────────────────────────────────────────────────────────────
+.contacts-page {
+  padding-top: calc(#{$header-height} + 3rem);
+  padding-bottom: 4rem;
+  min-height: 100vh;
+  background-color: #fff;
+}
+
+.page-title {
+  font-size: clamp(2rem, 4vw, 2.5rem);
+  font-weight: 800;
+  color: $herb-900;
+  margin-bottom: 1rem;
+}
+
+.page-intro {
+  font-size: 1.1rem;
+  color: #666;
+  margin-bottom: 3rem;
+  line-height: 1.6;
+}
+
+.institutions-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+// ─── Institution card ───────────────────────────────────────────────────────────
+.institution-card {
+  background: #fff;
+  border-radius: 0.75rem;
+  padding: 2rem;
+  border: 1px solid rgba($herb-300, 0.3);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+  transition: box-shadow 0.2s, transform 0.2s;
+
+  &:hover {
+    box-shadow: 0 8px 24px rgba($herb-700, 0.12);
+    transform: translateY(-2px);
+  }
+}
+
+.institution-header {
+  margin-bottom: 1.5rem;
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid #e9ecef;
+}
+
+.institution-logo-section {
+  display: flex;
+  align-items: flex-start;
+  gap: 1.5rem;
+}
+
+.institution-logo {
+  max-width: 150px;
+  height: auto;
+  object-fit: contain;
+  border-radius: 0.5rem;
+  background: $herb-50;
+  padding: 0.5rem;
+  flex-shrink: 0;
+}
+
+.institution-details {
+  flex: 1;
+}
+
+.institution-name {
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: $herb-900;
+  margin: 0 0 0.25rem 0;
+}
+
+.institution-acronym {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: $herb-600;
+  margin: 0 0 0.5rem 0;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.institution-address {
+  font-size: 1rem;
+  color: #666;
+  margin: 0;
+}
+
+.institution-contacts {
+  h4 {
+    font-size: 1rem;
+    font-weight: 600;
+    color: $herb-700;
+    margin: 0 0 1rem 0;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+}
+
+.contact-persons-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+// ─── Contact person ─────────────────────────────────────────────────────────────
+.contact-person {
+  display: grid;
+  grid-template-columns: 1.5fr 2fr 1.5fr;
+  gap: 1rem;
+  align-items: center;
+  padding: 1rem;
+  background: $herb-50;
+  border-radius: 0.5rem;
+  transition: background-color 0.2s;
+
+  &:hover {
+    background-color: $herb-100;
+  }
+}
+
+.contact-person-name {
+  font-size: 1rem;
+  font-weight: 600;
+  color: $herb-900;
+}
+
+.contact-person-position {
+  font-size: 0.95rem;
+  color: #666;
+}
+
+.contact-person-email {
+  font-size: 0.95rem;
+  color: $herb-600;
+  text-decoration: none;
+  transition: color 0.2s;
+
+  &:hover {
+    color: $herb-800;
+    text-decoration: underline;
+  }
+}
+
+// ─── Loading and error states ───────────────────────────────────────────────────
+.loading-contacts,
+.no-contacts {
+  font-size: 0.9rem;
+  color: #888;
+  font-style: italic;
+}
+
+.error-message {
+  font-size: 1rem;
+  color: #dc3545;
+  padding: 1rem;
+  background: rgba(#dc3545, 0.1);
+  border-radius: 0.5rem;
+}

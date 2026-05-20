@@ -85,15 +85,9 @@ const Header: React.FC = () => {
                 </a>
               </li>
               <li className="nav-item">
-                <a
-                    href="https://herbarium.biodiversity.cz/home/contact"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="nav-link"
-                    aria-label="Contacts"
-                >
+                <Link className={`nav-link ${location.pathname === '/contacts' ? 'active' : ''}`} to="/contacts">
                   Contacts
-                </a>
+                </Link>
               </li>
               <li className="nav-item">
                 <Link className={`nav-link ${location.pathname === '/apidoc' ? 'active' : ''}`} to="/apidoc">

@@ -1,5 +1,5 @@
 import axios from 'axios';
-import { HerbariumRecord, SolrResponse, SuggesterResponse, FacetData } from '@types';
+import { HerbariumRecord, SolrResponse, SuggesterResponse, FacetData, Institution, ContactPerson } from '@types';
 import { FACET_CONFIG } from '@/types/facets';
 
 const API_BASE_URL = 'https://herbarium.biodiversity.cz/solr/specimens';
@@ -241,5 +241,22 @@ export interface GeneralStatistics {
  */
 export async function getGeneralStatistics(): Promise<GeneralStatistics> {
   const response = await publicApiAxios.get<GeneralStatistics>('/statistics/general');
+  return response.data;
+}
+
+/**
+ * Get all institutions from the public API endpoint.
+ */
+export async function getInstitutions(): Promise<Institution[]> {
+  const response = await publicApiAxios.get<Institution[]>('/institutions');
+  return response.data;
+}
+
+/**
+ * Get contact persons for a specific institution.
+ * @param institutionId - The ID of the institution
+ */
+export async function getInstitutionContacts(institutionId: number): Promise<ContactPerson[]> {
+  const response = await publicApiAxios.get<ContactPerson[]>(`/institutions/${institutionId}/contacts`);
   return response.data;
 }

@@ -148,3 +148,26 @@ export interface SuggesterResponse {
     taxonSuggest?: SuggestDictionaryResult;
   };
 }
+
+/**
+ * Institution data from the public API
+ */
+export interface Institution {
+  id: number;
+  acronym: string;
+  logoUrl: string;
+  fullname: string;
+  address: string;
+  GRSCInstitution: string | null;
+  GRSCCollection: string | null;
+}
+
+/**
+ * Contact person data from the public API
+ */
+export interface ContactPerson {
+  id: number;
+  name: string;
+  email: string;
+  position: string;
+}
