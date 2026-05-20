@@ -9,7 +9,7 @@ const SwaggerUI = lazy(() => import('swagger-ui-react'));
 const ApiDocPage: React.FC = () => {
     return (
         <Suspense fallback={<div>Loading...</div>}>
-            <div style={{height: '100vh'}}>
+            <div className="api-doc-page">
                 <SwaggerUI url="https://herbarium.biodiversity.cz/api/public/v1/openapi/meta"/>
             </div>
         </Suspense>

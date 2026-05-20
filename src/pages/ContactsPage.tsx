@@ -35,7 +35,7 @@ const ContactsPage: React.FC = () => {
       <div className="container">
         <h1 className="page-title">Contacts</h1>
         <p className="page-intro">
-          Find contact information for all participating institutions in the Czech Herbarium Network.
+            Main contact: Herbarium PRC, PřF UK Praha Benátská 2, Prague
         </p>
         
         <div className="institutions-grid">

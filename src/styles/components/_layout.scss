@@ -524,3 +524,25 @@
 .index-page {
   // No extra styles needed – hero + project-info sections handle everything
 }
+
+// ─── API Docs page ────────────────────────────────────────────────────────────
+.api-doc-page {
+  min-height: calc(100vh - #{$header-height});
+  padding-bottom: 2rem;
+  
+  // Override Swagger UI's internal height/overflow handling to allow normal page scroll
+  .swagger-ui {
+    display: block !important;
+    
+    // Ensure no internal scrolling containers
+    .wrapper,
+    .info,
+    .scheme-container,
+    .opblock-tag-section,
+    .models,
+    .model-container {
+      max-height: none !important;
+      overflow: visible !important;
+    }
+  }
+}
