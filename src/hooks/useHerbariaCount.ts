@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { getHerbariaCount } from '@services/api';
+import { getGeneralStatistics } from '@services/api';
 
 interface UseHerbariaCountReturn {
   count: number;
@@ -8,8 +8,8 @@ interface UseHerbariaCountReturn {
 }
 
 /**
- * Hook to fetch the count of contributing herbaria using Solr JSON Facet API.
- * Returns the number of unique herbarium acronyms that have at least one specimen.
+ * Hook to fetch the count of contributing herbaria using the public statistics API.
+ * Returns the number of institutions from the general statistics endpoint.
  */
 export const useHerbariaCount = (): UseHerbariaCountReturn => {
   const [count, setCount] = useState(0);
@@ -23,9 +23,9 @@ export const useHerbariaCount = (): UseHerbariaCountReturn => {
       try {
         setLoading(true);
         setError(null);
-        const herbariaCount = await getHerbariaCount();
+        const statistics = await getGeneralStatistics();
         if (!cancelled) {
-          setCount(herbariaCount);
+          setCount(statistics.institutions);
         }
       } catch (err) {
         if (!cancelled) {

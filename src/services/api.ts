@@ -3,6 +3,7 @@ import { HerbariumRecord, SolrResponse, SuggesterResponse, FacetData } from '@ty
 import { FACET_CONFIG } from '@/types/facets';
 
 const API_BASE_URL = 'https://herbarium.biodiversity.cz/solr/specimens';
+const PUBLIC_API_BASE_URL = 'https://herbarium.biodiversity.cz/api/public/v1';
 
 /**
  * Axios instance with a custom paramsSerializer.
@@ -30,6 +31,13 @@ const solrAxios = axios.create({
       return parts.join('&');
     },
   },
+});
+
+/**
+ * Axios instance for the public API.
+ */
+const publicApiAxios = axios.create({
+  baseURL: PUBLIC_API_BASE_URL,
 });
 
 /**
@@ -217,4 +225,21 @@ export async function getSpeciesCount(): Promise<number> {
   }
   
   return uniqueSpeciesCount;
+}
+
+/**
+ * General statistics from the public API.
+ */
+export interface GeneralStatistics {
+  institutions: number;
+  photos: number;
+}
+
+/**
+ * Get general statistics from the public API endpoint.
+ * Returns institution count and photo/specimen count.
+ */
+export async function getGeneralStatistics(): Promise<GeneralStatistics> {
+  const response = await publicApiAxios.get<GeneralStatistics>('/statistics/general');
+  return response.data;
 }

@@ -1,5 +1,5 @@
 import { useState, useEffect, useMemo } from 'react';
-import { getTotalCount } from '@services/api';
+import { getGeneralStatistics } from '@services/api';
 
 interface UseSpecimenCountReturn {
   count: number;
@@ -9,7 +9,7 @@ interface UseSpecimenCountReturn {
 }
 
 /**
- * Hook to fetch and format the total specimen count.
+ * Hook to fetch and format the total specimen count using the public statistics API.
  * Formats large numbers in a "Xk+" format (e.g., "47k+").
  */
 export const useSpecimenCount = (): UseSpecimenCountReturn => {
@@ -24,9 +24,9 @@ export const useSpecimenCount = (): UseSpecimenCountReturn => {
       try {
         setLoading(true);
         setError(null);
-        const totalCount = await getTotalCount();
+        const statistics = await getGeneralStatistics();
         if (!cancelled) {
-          setCount(totalCount);
+          setCount(statistics.photos);
         }
       } catch (err) {
         if (!cancelled) {
