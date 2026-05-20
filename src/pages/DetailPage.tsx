@@ -1,8 +1,9 @@
-import React, {useEffect, useState} from 'react';
+import React, {lazy, useEffect, useState} from 'react';
 import {useNavigate, useParams} from 'react-router-dom';
 import {getRecordById} from '@services/api';
 import {asArray, firstValue, HerbariumRecord} from '@types';
-import MiradorViewer from "@components/search/MiradorViewer.tsx";
+
+const MiradorViewer = lazy(() => import('@components/search/MiradorViewer.tsx'));
 
 // ─── Small presentational helpers ────────────────────────────────────────────
 

@@ -1,10 +1,12 @@
-import React from 'react';
+import React, {lazy} from 'react';
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import Layout from '@components/layout/Layout';
 import IndexPage from '@pages/IndexPage';
 import SearchPage from '@pages/SearchPage';
-import DetailPage from '@pages/DetailPage';
-import ApiDocPage from "@pages/ApiDocPage.tsx";
+
+const ApiDocPage = lazy(() => import('./pages/ApiDocPage'));
+const DetailPage = lazy(() => import('./pages/DetailPage'));
+
 
 const App: React.FC = () => {
   return (
